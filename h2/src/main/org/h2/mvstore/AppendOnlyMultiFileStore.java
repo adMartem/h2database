@@ -7,8 +7,6 @@ package org.h2.mvstore;
 
 import org.h2.mvstore.cache.FilePathCache;
 import org.h2.store.fs.FilePath;
-import org.h2.store.fs.encrypt.FileEncrypt;
-import org.h2.store.fs.encrypt.FilePathEncrypt;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
@@ -100,17 +98,21 @@ public final class AppendOnlyMultiFileStore extends FileStore<MFChunk>
 
     @Override
     public void open(String fileName, boolean readOnly, char[] encryptionKey) {
-        open(fileName, readOnly,
-                encryptionKey == null ? null
-                        : fileChannel -> new FileEncrypt(fileName, FilePathEncrypt.getPasswordBytes(encryptionKey),
-                                fileChannel));
+        if (encryptionKey != null) {
+            throw new UnsupportedOperationException(
+                    "File encryption is omitted from this H2 build; use upstream H2 or OS/volume encryption");
+        }
+        open(fileName, readOnly, (Function<FileChannel, FileChannel>) null);
     }
 
     @Override
     public AppendOnlyMultiFileStore open(String fileName, boolean readOnly) {
+        if (originalFileChannel != null) {
+            throw new UnsupportedOperationException(
+                    "File encryption is omitted from this H2 build; use upstream H2 or OS/volume encryption");
+        }
         AppendOnlyMultiFileStore result = new AppendOnlyMultiFileStore(config);
-        result.open(fileName, readOnly, originalFileChannel == null ? null :
-                fileChannel -> new FileEncrypt(fileName, (FileEncrypt)this.fileChannel, fileChannel));
+        result.open(fileName, readOnly, (Function<FileChannel, FileChannel>) null);
         return result;
     }
 

@@ -18,7 +18,6 @@ import org.h2.command.dml.SetTypes;
 import org.h2.message.DbException;
 import org.h2.security.SHA256;
 import org.h2.store.fs.FileUtils;
-import org.h2.store.fs.encrypt.FilePathEncrypt;
 import org.h2.store.fs.rec.FilePathRec;
 import org.h2.util.IOUtils;
 import org.h2.util.NetworkConnectionInfo;
@@ -372,24 +371,10 @@ public class ConnectionInfo implements Cloneable {
     private void convertPasswords() {
         char[] password = removePassword();
         boolean passwordHash = removeProperty("PASSWORD_HASH", false);
-        if (getProperty("CIPHER", null) != null) {
-            // split password into (filePassword+' '+userPassword)
-            int space = -1;
-            for (int i = 0, len = password.length; i < len; i++) {
-                if (password[i] == ' ') {
-                    space = i;
-                    break;
-                }
-            }
-            if (space < 0) {
-                throw DbException.get(ErrorCode.WRONG_PASSWORD_FORMAT);
-            }
-            char[] np = Arrays.copyOfRange(password, space + 1, password.length);
-            char[] filePassword = Arrays.copyOf(password, space);
-            Arrays.fill(password, (char) 0);
-            password = np;
-            fileEncryptionKey = FilePathEncrypt.getPasswordBytes(filePassword);
-            filePasswordHash = hashPassword(passwordHash, "file", filePassword);
+        String cipher = getProperty("CIPHER", null);
+        if (cipher != null) {
+            throw DbException.get(ErrorCode.UNSUPPORTED_CIPHER,
+                    cipher + " (file encryption is omitted from this H2 build; use upstream H2 or OS/volume encryption)");
         }
         userPasswordHash = hashPassword(passwordHash, user, password);
     }

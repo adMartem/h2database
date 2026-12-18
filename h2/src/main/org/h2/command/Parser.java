@@ -316,7 +316,6 @@ import org.h2.expression.function.CoalesceFunction;
 import org.h2.expression.function.CompatibilitySequenceValueFunction;
 import org.h2.expression.function.CompressFunction;
 import org.h2.expression.function.ConcatFunction;
-import org.h2.expression.function.CryptFunction;
 import org.h2.expression.function.CurrentDateTimeValueFunction;
 import org.h2.expression.function.CurrentGeneralValueSpecification;
 import org.h2.expression.function.DBObjectFunction;
@@ -4249,9 +4248,9 @@ public final class Parser extends ParserBase {
             return function;
         }
         case "ENCRYPT":
-            return new CryptFunction(readExpression(), readNextArgument(), readLastArgument(), CryptFunction.ENCRYPT);
+            throw DbException.getUnsupportedException("ENCRYPT (omitted from this H2 build; use upstream H2)");
         case "DECRYPT":
-            return new CryptFunction(readExpression(), readNextArgument(), readLastArgument(), CryptFunction.DECRYPT);
+            throw DbException.getUnsupportedException("DECRYPT (omitted from this H2 build; use upstream H2)");
         case "COALESCE":
             return readCoalesceFunction(CoalesceFunction.COALESCE);
         case "GREATEST":

@@ -17,7 +17,6 @@ import java.net.UnknownHostException;
 import org.h2.api.ErrorCode;
 import org.h2.engine.SysProperties;
 import org.h2.message.DbException;
-import org.h2.security.CipherFactory;
 
 /**
  * This utility class contains socket helper functions.
@@ -128,7 +127,8 @@ public class NetUtils {
         for (int i = 0;; i++) {
             try {
                 if (ssl) {
-                    return CipherFactory.createSocket(address, port);
+                    throw DbException.getUnsupportedException(
+                            "SSL (omitted from this H2 build; use upstream H2 or a TLS proxy)");
                 }
                 Socket socket = new Socket();
                 socket.setSoTimeout(networkTimeout);
@@ -196,7 +196,8 @@ public class NetUtils {
         try {
             InetAddress bindAddress = getBindAddress();
             if (ssl) {
-                return CipherFactory.createServerSocket(port, bindAddress);
+                throw DbException.getUnsupportedException(
+                        "SSL (omitted from this H2 build; use upstream H2 or a TLS proxy)");
             }
             if (bindAddress == null) {
                 return new ServerSocket(port);

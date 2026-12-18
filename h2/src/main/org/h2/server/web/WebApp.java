@@ -46,7 +46,6 @@ import org.h2.jdbc.JdbcException;
 import org.h2.message.DbException;
 import org.h2.security.SHA256;
 import org.h2.tools.Backup;
-import org.h2.tools.ChangeFileEncryption;
 import org.h2.tools.ConvertTraceFile;
 import org.h2.tools.CreateCluster;
 import org.h2.tools.DeleteDbFiles;
@@ -442,7 +441,8 @@ public class WebApp {
             } else if ("DeleteDbFiles".equals(toolName)) {
                 tool = new DeleteDbFiles();
             } else if ("ChangeFileEncryption".equals(toolName)) {
-                tool = new ChangeFileEncryption();
+                throw DbException.getUnsupportedException(
+                        "ChangeFileEncryption (omitted from this H2 build; use upstream H2)");
             } else if ("Script".equals(toolName)) {
                 tool = new Script();
             } else if ("RunScript".equals(toolName)) {

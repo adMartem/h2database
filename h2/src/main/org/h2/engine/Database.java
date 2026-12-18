@@ -59,7 +59,6 @@ import org.h2.store.FileStore;
 import org.h2.store.InDoubtTransaction;
 import org.h2.store.LobStorageInterface;
 import org.h2.store.fs.FileUtils;
-import org.h2.store.fs.encrypt.FileEncrypt;
 import org.h2.table.Column;
 import org.h2.table.IndexColumn;
 import org.h2.table.Table;
@@ -236,8 +235,9 @@ public final class Database implements DataHandler, CastDataProvider {
         this.autoServerMode = ci.getProperty("AUTO_SERVER", false);
         this.autoServerPort = ci.getProperty("AUTO_SERVER_PORT", 0);
         pageSize = ci.getProperty("PAGE_SIZE", Constants.DEFAULT_PAGE_SIZE);
-        if (cipher != null && pageSize % FileEncrypt.BLOCK_SIZE != 0) {
-            throw DbException.getUnsupportedException("CIPHER && PAGE_SIZE=" + pageSize);
+        if (cipher != null) {
+            throw DbException.get(ErrorCode.UNSUPPORTED_CIPHER,
+                    cipher + " (file encryption is omitted from this H2 build; use upstream H2 or OS/volume encryption)");
         }
         String accessModeData = StringUtils.toLowerEnglish(ci.getProperty("ACCESS_MODE_DATA", "rw"));
         if ("r".equals(accessModeData)) {

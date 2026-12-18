@@ -53,6 +53,17 @@ sourceSets {
             // org.osgi.service.jdbc 1.1.0 from Maven Central lacks OSGI_JDBC_CAPABILITY*.
             exclude '**/OsgiDataSourceFactory.java'
             exclude '**/DbDriverActivator.java'
+            // Omit symmetric ciphers, file encryption, SSL socket factory, and encryption SQL/tool.
+            // Keep SHA256, SHA3, and security/auth/** (password hashing, HMAC/PBKDF2, login auth).
+            exclude 'org/h2/security/AES.java'
+            exclude 'org/h2/security/XTEA.java'
+            exclude 'org/h2/security/Fog.java'
+            exclude 'org/h2/security/BlockCipher.java'
+            exclude 'org/h2/security/CipherFactory.java'
+            exclude 'org/h2/security/SecureFileStore.java'
+            exclude 'org/h2/store/fs/encrypt/**'
+            exclude 'org/h2/expression/function/CryptFunction.java'
+            exclude 'org/h2/tools/ChangeFileEncryption.java'
         }
         resources {
             srcDirs 'h2/src/main'

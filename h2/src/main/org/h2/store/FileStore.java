@@ -15,7 +15,6 @@ import org.h2.api.ErrorCode;
 import org.h2.engine.Constants;
 import org.h2.engine.SysProperties;
 import org.h2.message.DbException;
-import org.h2.security.SecureFileStore;
 import org.h2.store.fs.FileUtils;
 
 /**
@@ -137,8 +136,8 @@ public class FileStore {
         if (cipher == null) {
             store = new FileStore(handler, name, mode);
         } else {
-            store = new SecureFileStore(handler, name, mode,
-                    cipher, key, keyIterations);
+            throw DbException.get(ErrorCode.UNSUPPORTED_CIPHER,
+                    cipher + " (file encryption is omitted from this H2 build; use upstream H2 or OS/volume encryption)");
         }
         return store;
     }
